@@ -117,10 +117,9 @@ open class PageCollectionView: UICollectionView, UICollectionViewDelegate,
   
   private var pendingDisplayIndex: Int?
   
-  func callPendingDisplayIfNeeded() {
+  public func callPendingDisplayIfNeeded() {
     guard let index = pendingDisplayIndex,
           let oview = optionalView(at: index) else {
-      debug(">>> no did not work")
       return
     }
     
