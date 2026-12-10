@@ -86,22 +86,46 @@ open class PageCollectionView: UICollectionView, UICollectionViewDelegate,
   }
   
   internal func setIndex(_ idx: Int) {
-    self.log("=> pagecolview.setIndex: \(idx) skip?:\(resizing)")
+    self.debug("=> pagecolview.setIndex: \(idx) skip?:\(resizing)")
     guard resizing == false else { return }
     if window == nil { initialIndex = idx }
     else{ scrollToIndex(idx, animated: false) }
   }
   
-  // Scroll to the cell at position index
-  open func scrollToIndex(_ idx: Int, animated: Bool = false) {
-    guard idx >= 0, idx < count else { return }
+  // Scroll to the cell at the given index
+  open func scrollToIndex(_ index: Int, animated: Bool = false) {
+    if count == 0 { pendingDisplayIndex = index }
+    guard index >= 0, index < count else {
+      return
+    }
+    
     scrollToItem(
-      at: IndexPath(item: idx, section: 0),
+      at: IndexPath(item: index, section: 0),
       at: .left,
       animated: animated
     )
-    log("=> cv.scrollToIndex: \(idx)")
-    callOnDisplay(idx: idx, oview: optionalView(at: idx))
+    
+    debug("=> cv.scrollToIndex: \(index)")
+    
+    guard let oview = optionalView(at: index) else {
+      pendingDisplayIndex = index
+      return
+    }
+    
+    callOnDisplay(idx: index, oview: oview)
+  }
+  
+  private var pendingDisplayIndex: Int?
+  
+  func callPendingDisplayIfNeeded() {
+    guard let index = pendingDisplayIndex,
+          let oview = optionalView(at: index) else {
+      debug(">>> no did not work")
+      return
+    }
+    
+    pendingDisplayIndex = nil
+    callOnDisplay(idx: index, oview: oview)
   }
   
   // Setup the PCV

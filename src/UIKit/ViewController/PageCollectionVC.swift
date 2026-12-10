@@ -101,6 +101,11 @@ open class PageCollectionVC: UIViewController {
     updateTapArea()
   }
   
+  open override func viewDidAppear(_ animated: Bool) {
+    super.viewDidAppear(animated)
+    collectionView.callPendingDisplayIfNeeded()
+  }
+  
   var lastDisplayingIndex: Int? = nil
   var lastSize: CGSize = .zero
 
