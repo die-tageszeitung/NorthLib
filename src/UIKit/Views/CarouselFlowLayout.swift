@@ -66,7 +66,9 @@ open class CarouselFlowLayout: UICollectionViewFlowLayout, DoesLog {
        abs(oldBounds.width - newBounds.width) > 1 ||
        abs(oldBounds.height - newBounds.height) > 1 {
       oldBounds = newBounds
-      handler(newBounds.size)
+      if UIApplication.shared.applicationState == .active {
+        handler(newBounds.size)
+      }
     }
     return true
   }
