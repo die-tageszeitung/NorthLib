@@ -273,7 +273,7 @@ open class WebPagerVC: UIViewController, UIScrollViewDelegate {
    
   open func reloadAllWebViews(excludeCurrent: Bool = false) {
     pager.webviews.forEach {
-      guard !excludeCurrent || $0.webView != currentWebView || currentWebView?.isAvailable == false else {
+      guard !excludeCurrent || $0.webView != currentWebView || currentWebView?.isAvailable == true else {
         return
       }
       ///warning prev and next will loose their scrollpos
